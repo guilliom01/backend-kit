@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { Effect, Layer } from "effect";
 import { ImageProcessor } from "../application/ImageProcessor.ts";
 import { ImageStorage } from "../application/ImageStorage.ts";
-import { uploadImage } from "../application/UploadImage.ts";
+import { uploadImage, uploadImages } from "../application/UploadImage.ts";
 import {
   ImageProcessingError,
   InvalidImage,
@@ -457,5 +457,56 @@ describe("existing keys", () => {
     expect(error).toBeInstanceOf(StorageError);
     expect(deletes()).toBe(0);
     expect(objects.has(SM)).toBe(true);
+  });
+});
+
+describe("uploadImages", () => {
+  const notAnImage = new Uint8Array([0x00, 0x01]);
+
+  test("uploads every image it can and reports each failure in place, in input order", async () => {
+    const { objects, layer } = memoryStorage();
+    const results = await Effect.runPromise(
+      uploadImages({
+        images: [
+          { bytes: jpeg, key: prefixed({ prefix: "a" }) },
+          { bytes: notAnImage, key: prefixed({ prefix: "b" }) },
+          { bytes: jpeg, key: prefixed({ prefix: "c" }) }
+        ],
+        specs: [VARIANTS.sm, VARIANTS.original]
+      }).pipe(Effect.provide(provide({ storage: layer })))
+    );
+
+    expect(results.map((r) => r._tag)).toEqual(["Uploaded", "Failed", "Uploaded"]);
+    const [first, second, third] = results;
+    if (first?._tag !== "Uploaded" || third?._tag !== "Uploaded" || second?._tag !== "Failed") {
+      throw new Error("unexpected result shape");
+    }
+    expect(first.image.variants.sm.key).toBe("a/sm.webp");
+    expect(third.image.variants.original.key).toBe("c/original.jpg");
+    expect(second.error).toBeInstanceOf(InvalidImage);
+    expect([...objects.keys()].sort()).toEqual([
+      "a/original.jpg",
+      "a/sm.webp",
+      "c/original.jpg",
+      "c/sm.webp"
+    ]);
+  });
+
+  test("a storage failure on one image does not stop the others", async () => {
+    const { objects, layer } = memoryStorage({ failWhen: ({ key }) => key.startsWith("b/") });
+    const results = await Effect.runPromise(
+      uploadImages({
+        images: [
+          { bytes: jpeg, key: prefixed({ prefix: "a" }) },
+          { bytes: jpeg, key: prefixed({ prefix: "b" }) }
+        ],
+        specs: [VARIANTS.sm],
+        retry: NO_RETRY
+      }).pipe(Effect.provide(provide({ storage: layer })))
+    );
+
+    expect(results[0]?._tag).toBe("Uploaded");
+    expect(results[1]?._tag === "Failed" && results[1].error).toBeInstanceOf(StorageError);
+    expect(objects.has("a/sm.webp")).toBe(true);
   });
 });

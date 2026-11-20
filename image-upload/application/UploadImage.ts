@@ -1,5 +1,12 @@
 import { Effect, Schedule, type Duration } from "effect";
-import { InvalidImage, InvalidKeys, InvalidOptions } from "../domain/errors.ts";
+import {
+  InvalidImage,
+  InvalidKeys,
+  InvalidOptions,
+  type ImageProcessingError,
+  type InvalidSpecs,
+  type StorageError
+} from "../domain/errors.ts";
 import {
   ALLOWED_FORMATS,
   DEFAULT_VARIANTS,
@@ -128,3 +135,41 @@ export const uploadImage = <const S extends Specs = typeof DEFAULT_VARIANTS>(
 
     return { variants: Object.fromEntries(entries) } as UploadedImage<S>;
   }).pipe(Effect.withSpan("uploadImage"));
+
+export type UploadImageError =
+  | InvalidImage
+  | InvalidSpecs
+  | InvalidKeys
+  | InvalidOptions
+  | ImageProcessingError
+  | StorageError;
+
+export type UploadImagesInput<S extends Specs = typeof DEFAULT_VARIANTS> = Omit<
+  UploadImageInput<S>,
+  "bytes" | "key"
+> & {
+  /** Each image with its own key function; `specs`, `retry` and `maxUploadBytes` apply to all of them. */
+  readonly images: ReadonlyArray<Pick<UploadImageInput<S>, "bytes" | "key">>;
+};
+
+export type UploadImageResult<S extends Specs = typeof DEFAULT_VARIANTS> =
+  | { readonly _tag: "Uploaded"; readonly image: UploadedImage<S> }
+  | { readonly _tag: "Failed"; readonly error: UploadImageError };
+
+/** Uploads every image it can: one failure never stops the others. Results keep the input order. */
+export const uploadImages = <const S extends Specs = typeof DEFAULT_VARIANTS>({
+  images,
+  ...options
+}: UploadImagesInput<S>) =>
+  Effect.forEach(
+    images,
+    ({ bytes, key }) =>
+      uploadImage<S>({ ...options, bytes, key }).pipe(
+        Effect.match({
+          onSuccess: (image): UploadImageResult<S> => ({ _tag: "Uploaded", image }),
+          onFailure: (error): UploadImageResult<S> => ({ _tag: "Failed", error })
+        })
+      ),
+    // Each upload already writes its variants concurrently; keep the batch bounded.
+    { concurrency: 2 }
+  ).pipe(Effect.withSpan("uploadImages"));

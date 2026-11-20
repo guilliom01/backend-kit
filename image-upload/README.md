@@ -37,6 +37,18 @@ const image = await Effect.runPromise(
 // image.variants.sm.url, image.variants.sm.width, ...
 ```
 
+Several images at once: `uploadImages` uploads every image it can, so one failure never stops the others.
+It returns one result per image, in input order. `specs`, `retry` and `maxUploadBytes` apply to all of them.
+
+```ts
+const results = await Effect.runPromise(
+  uploadImages({
+    images: files.map((bytes, i) => ({ bytes, key: prefixed({ prefix: `gallery/42/${i}` }) }))
+  }).pipe(Effect.provide(ImageUploadLayer))
+);
+// results[0]: { _tag: "Uploaded", image } | { _tag: "Failed", error }
+```
+
 Errors (tagged): `InvalidImage`, `InvalidSpecs`, `InvalidKeys`, `InvalidOptions`, `ImageProcessingError`, `StorageError`.
 Nothing is ever deleted on failure (see Keys). A processing failure writes nothing: every variant is rendered before the first write.
 A driving adapter (HTTP, CLI) only reads bytes, calls `uploadImage` and maps those errors to its own output.

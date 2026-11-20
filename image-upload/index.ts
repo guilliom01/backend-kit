@@ -18,10 +18,14 @@ export {
 export {
   DEFAULT_RETRY,
   uploadImage,
+  uploadImages,
   type RetryPolicy,
   type StoredVariant,
   type UploadedImage,
-  type UploadImageInput
+  type UploadImageError,
+  type UploadImageInput,
+  type UploadImageResult,
+  type UploadImagesInput
 } from "./application/UploadImage.ts";
 export {
   ImageProcessingError,
