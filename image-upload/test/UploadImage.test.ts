@@ -75,7 +75,10 @@ const memoryStorage = ({
           deletes += 1;
           keys.forEach((k) => objects.delete(k));
         }),
-      publicUrl: ({ key }) => `https://cdn.test/${key}`
+      publicUrl: ({ key }) => `https://cdn.test/${key}`,
+      presignPut: () => Effect.die("not used by uploadImage"),
+      stat: () => Effect.die("not used by uploadImage"),
+      get: () => Effect.die("not used by uploadImage")
     })
   );
   return { objects, attempts, deletes: () => deletes, layer };

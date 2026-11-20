@@ -1,5 +1,5 @@
 import { Effect, Match } from "effect";
-import { InvalidSpecs } from "./errors.ts";
+import { InvalidOptions, InvalidSpecs } from "./errors.ts";
 
 export type VariantSpec = {
   /** Unique within an upload; used as the object key and as the key of the returned variants. */
@@ -76,3 +76,57 @@ export const extensionFor = Match.type<{ readonly format: AllowedFormat }>().pip
 
 /** Default ceiling for the uploaded file; callers can change it per upload with `maxUploadBytes`. */
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+
+/** Accepted formats with an optional per-format limit; a format without `maxBytes` uses `maxUploadBytes`. */
+export type FormatRules = { readonly [F in AllowedFormat]?: { readonly maxBytes?: number } };
+
+export type ResolveFormatLimitsInput = {
+  /** Absent means every allowed format. */
+  readonly formats?: FormatRules;
+  readonly maxUploadBytes: number;
+};
+
+const isLimit = (value: number) => Number.isInteger(value) && value >= 1;
+
+/** The byte limit of every accepted format, or InvalidOptions when the rules are unusable. */
+export const resolveFormatLimits = ({ formats, maxUploadBytes }: ResolveFormatLimitsInput) => {
+  if (!isLimit(maxUploadBytes)) {
+    return Effect.fail(
+      new InvalidOptions({
+        reason: `maxUploadBytes must be a positive integer, got ${maxUploadBytes}`
+      })
+    );
+  }
+  const entries: ReadonlyArray<readonly [string, { readonly maxBytes?: number } | undefined]> =
+    formats === undefined ? ALLOWED_FORMATS.map((format) => [format, {}]) : Object.entries(formats);
+  if (entries.length === 0) {
+    return Effect.fail(new InvalidOptions({ reason: "formats must allow at least one format" }));
+  }
+
+  const limits = new Map<AllowedFormat, number>();
+  for (const [format, rule] of entries) {
+    if (!ALLOWED_FORMATS.includes(format as AllowedFormat)) {
+      return Effect.fail(
+        new InvalidOptions({
+          reason: `unknown format "${format}" (allowed: ${ALLOWED_FORMATS.join(", ")})`
+        })
+      );
+    }
+    const maxBytes = rule?.maxBytes ?? maxUploadBytes;
+    if (!isLimit(maxBytes)) {
+      return Effect.fail(
+        new InvalidOptions({
+          reason: `formats.${format}.maxBytes must be a positive integer, got ${maxBytes}`
+        })
+      );
+    }
+    limits.set(format as AllowedFormat, maxBytes);
+  }
+  return Effect.succeed(limits as ReadonlyMap<AllowedFormat, number>);
+};
+
+/** `image/jpeg` -> `jpeg`; parameters and case are ignored. Undefined for anything that is not an allowed format. */
+export const formatForContentType = ({ contentType }: { readonly contentType: string }) => {
+  const normalized = contentType.split(";")[0]!.trim().toLowerCase();
+  return ALLOWED_FORMATS.find((format) => `image/${format}` === normalized);
+};

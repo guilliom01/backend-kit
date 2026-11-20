@@ -12,18 +12,33 @@ export {
 export {
   ImageStorage,
   type DeleteManyInput,
+  type GetInput,
+  type ObjectStat,
+  type PresignPutInput,
   type PublicUrlInput,
-  type PutInput
+  type PutInput,
+  type StatInput
 } from "./application/ImageStorage.ts";
+export {
+  confirmImageUpload,
+  DEFAULT_PRESIGN_SECONDS,
+  MAX_PRESIGN_SECONDS,
+  requestImageUpload,
+  type ConfirmImageUploadInput,
+  type PresignedUpload,
+  type RequestImageUploadInput
+} from "./application/PresignedUpload.ts";
 export {
   DEFAULT_RETRY,
   uploadImage,
   uploadImages,
+  type ImageSource,
   type RetryPolicy,
   type StoredVariant,
   type UploadedImage,
   type UploadImageError,
   type UploadImageInput,
+  type UploadImageOptions,
   type UploadImageResult,
   type UploadImagesInput
 } from "./application/UploadImage.ts";
@@ -36,12 +51,15 @@ export {
   StorageError
 } from "./domain/errors.ts";
 export {
+  ALLOWED_FORMATS,
   DEFAULT_VARIANTS,
   MAX_UPLOAD_BYTES,
   MAX_VARIANT_SIZE,
   ORIGINAL,
   VARIANTS,
+  type AllowedFormat,
   type DefaultVariantName,
+  type FormatRules,
   type VariantSpec
 } from "./domain/ImageVariant.ts";
 export { MAX_KEY_BYTES, prefixed, type KeyFn, type KeyInput } from "./domain/ObjectKey.ts";
