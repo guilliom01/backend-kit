@@ -20,6 +20,18 @@ export default defineConfig({
             files: [{ path: "**/*.ts" }, { path: "README.md" }]
           }
         ]
+      },
+      {
+        name: "file-upload",
+        type: "module",
+        dependencyResolution: "manual",
+        dependencies: [{ ecosystem: "js", name: "effect", version: pkg.dependencies.effect }],
+        files: [
+          {
+            path: "file-upload",
+            files: [{ path: "**/*.ts" }, { path: "README.md" }]
+          }
+        ]
       }
     ]
   }

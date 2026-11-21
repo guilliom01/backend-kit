@@ -27,8 +27,11 @@ the files are copied into your project and become yours to change.
 
 ```bash
 bunx jsrepo init github/guilliom01/backend-kit
-bunx jsrepo add image-upload
+bunx jsrepo add image-upload   # images: variants (thumbnail, sm, md, lg, original) in webp
+bunx jsrepo add file-upload    # any file: type whitelist, per-type size limits, magic-byte checks
 ```
+
+Both modules upload through your server (streaming) or straight to the bucket with a presigned URL.
 
 Set where modules go in your `jsrepo.config.ts`:
 
@@ -36,7 +39,7 @@ Set where modules go in your `jsrepo.config.ts`:
 paths: { module: "src/modules" }, // installs into src/modules/image-upload
 ```
 
-`bunx jsrepo update image-upload` shows a per-file diff against the registry before overwriting.
+`bunx jsrepo update <module>` shows a per-file diff against the registry before overwriting.
 
 ## Publishing changes to the registry
 
