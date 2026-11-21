@@ -23,10 +23,10 @@ Branch: `feat/upload-modes` (backend-kit). Demo: `/Users/guilli/Development/Proj
 - [x] T1 S1 — `uploadImages` + tests + README — inline — e3ab687
 - [x] T2 S2,S3,S4 — file-upload module — delegated writer (parallel with T3, `file-upload/**`) — e55da31; 40 tests, floci run OK; parent spot check: 101 tests, bun check clean
 - [x] T3 S3,S4 — image-upload: `formats` limits, stream input, `requestImageUpload`/`confirmImageUpload`, port additions, tests, README — inline (parallel with T2) — 43c5da0; RED (missing PresignedUpload.ts) -> GREEN 61 tests; floci e2e OK
-- [x] T4 S2 — registry item `file-upload`, root README, rebuild registry — inline — see commit after e55da31
-- [ ] T5 S4,S5 — demo backend: endpoints for both modules × both modes, CORS/bucket steps in README — inline
-- [ ] T6 S6 — demo frontend: SvelteKit app (user choice, L8) in the demo, talking to the Elysia API — inline
-- [ ] T7 S1-S6 — end-to-end verification against floci (both modes, both modules, rejections) — inline
+- [x] T4 S2 — registry item `file-upload`, root README, rebuild registry — inline — fb1227e
+- [x] T5 S4,S5 — demo backend: `src/http/{images,files}.ts`, `/api` prefix, 13 API tests vs floci (114 total pass) — inline — demo not committed (no commits there yet)
+- [x] T6 S6 — demo frontend: SvelteKit app in `web/` (port 5180, proxies /api) — inline — svelte-check 0/0, autofixer clean, impeccable detect []
+- [x] T7 S1-S6 — e2e: headless Chrome drove both pages × both modes (valid + rejected); 300 MB mp4 streamed (RSS +18 MB); 2 MB txt cut at 1 MB limit — inline
 
 ## Log
 
@@ -38,3 +38,5 @@ Branch: `feat/upload-modes` (backend-kit). Demo: `/Users/guilli/Development/Proj
 - L6: Risk T3: item 3 — `ImageStorage` port gained `presignPut`, `stat`, `get`: custom storage implementations in consumer projects must add them.
 - L7: T2 writer deviations accepted: streaming write uses `client.write(key, new Response(stream), { partSize, queueSize })` (writer().end(error) completes instead of aborting); limit enforced by wrapping the stream; no retry for streaming; stat returns Option (NoSuchKey). Bun presign signs only `host`: no storage enforces declared type/size, confirm is the only check.
 - L8 (2026-11-20, user, impeccable init): users = "Devs evaluando el kit"; stack = "SvelteKit".
+- L9: Demo installs the new modules as local copies of the committed files; pending: push `feat/upload-modes` (user decision) then `jsrepo update` from `github/guilliom01/backend-kit/tree/feat/upload-modes` to prove the registry matches.
+- L10: Port 5173 belonged to another project; web dev server pinned to 5180 (strictPort).
