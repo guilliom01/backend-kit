@@ -1,7 +1,7 @@
 # upload-modes
 
 Objective: server streaming + presigned URL uploads in `image-upload` and a new `file-upload` module, configurable types/limits, demo backend + frontend.
-Branch: `feat/upload-modes` (backend-kit). Demo: `/Users/guilli/Development/Projects/Bun/elysia-image-upload` (no git commits yet). Delivery: ask-on-risk. Test runner: `bun test` (+ `bun check`, `bunx oxfmt --check`).
+Branch: `feat/upload-modes` (backend-kit). Demo: `demo/` (moved into this repo). Delivery: ask-on-risk. Test runner: `bun test` (+ `bun check`, `bunx oxfmt --check`).
 
 ## Specs
 
