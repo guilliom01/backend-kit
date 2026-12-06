@@ -1,0 +1,2 @@
+This is not an image. It is a text file renamed to .jpg.
+The API reads the real format from the bytes, so it is refused.

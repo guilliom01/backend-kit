@@ -1,0 +1,2 @@
+Hello from the sample files.
+A plain text file: no signature to check, only the whitelist and the limit.

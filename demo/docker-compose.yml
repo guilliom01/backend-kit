@@ -1,0 +1,6 @@
+services:
+  # Local AWS emulator; only S3 is used.
+  floci:
+    image: floci/floci:2.5.0-compat
+    ports:
+      - "4566:4566"
