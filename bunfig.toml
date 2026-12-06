@@ -1,0 +1,3 @@
+[test]
+# The demo has its own tests (they need floci): run them with `bun test` inside demo/.
+pathIgnorePatterns = ["demo/**"]
