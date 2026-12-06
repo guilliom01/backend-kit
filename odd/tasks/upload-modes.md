@@ -27,6 +27,7 @@ Branch: `feat/upload-modes` (backend-kit). Demo: `/Users/guilli/Development/Proj
 - [x] T5 S4,S5 — demo backend: `src/http/{images,files}.ts`, `/api` prefix, 13 API tests vs floci (114 total pass) — inline — demo not committed (no commits there yet)
 - [x] T6 S6 — demo frontend: SvelteKit app in `web/` (port 5180, proxies /api) — inline — svelte-check 0/0, autofixer clean, impeccable detect []
 - [x] T7 S1-S6 — e2e: headless Chrome drove both pages × both modes (valid + rejected); 300 MB mp4 streamed (RSS +18 MB); 2 MB txt cut at 1 MB limit — inline
+- [x] T8 S6 — move the demo into the repo as `demo/` (own copies of the modules + `sync-modules` script, root tooling isolated: tsconfig/oxfmt exclude, bunfig test ignore), README Demo section — inline — see commits `feat(demo)`, `chore`, `docs(readme)`
 
 ## Log
 
@@ -40,3 +41,4 @@ Branch: `feat/upload-modes` (backend-kit). Demo: `/Users/guilli/Development/Proj
 - L8 (2026-11-20, user, impeccable init): users = "Devs evaluando el kit"; stack = "SvelteKit".
 - L9: Demo installs the new modules as local copies of the committed files; pending: push `feat/upload-modes` (user decision) then `jsrepo update` from `github/guilliom01/backend-kit/tree/feat/upload-modes` to prove the registry matches.
 - L10: Port 5173 belonged to another project; web dev server pinned to 5180 (strictPort).
+- L11 (2026-12-06, user): "También sube la demo para que otros puedan saber como funciona, es posible juntarlos ambos en un solo repositorio?" -> yes: demo lives in `demo/` (public repo). Demo keeps its own module copies (`bun run sync-modules` in `demo/`), never a relative import of the kit (two Effect instances break Context tags). Root `bun test` ignores `demo/**` via `bunfig.toml`; `tsconfig.json` and `.oxfmtrc.json` exclude `demo`. Verified: root 108 pass, `bun check` clean, demo `bun test` 133 pass vs floci, svelte-check 0 errors. `build:registry` publishes the same path set with or without `demo/` (its entry order varies per run, so registry.json is left untouched). Hygiene: no /Users paths, secrets or `.env`, samples 900 KB, personal photo not present. Risk T8: none (new folder; root config only excludes it).
