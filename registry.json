@@ -69,6 +69,36 @@
 				{
 					"type": "module",
 					"role": "file",
+					"path": "image-upload/domain/ImageVariant.ts",
+					"relativePath": "image-upload/domain/ImageVariant.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "image-upload/domain/ObjectKey.ts",
+					"relativePath": "image-upload/domain/ObjectKey.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "image-upload/domain/errors.ts",
+					"relativePath": "image-upload/domain/errors.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
 					"path": "image-upload/infrastructure/BunImageProcessor.ts",
 					"relativePath": "image-upload/infrastructure/BunImageProcessor.ts",
 					"_imports_": [],
@@ -131,36 +161,6 @@
 					"role": "file",
 					"path": "image-upload/test/UploadModes.test.ts",
 					"relativePath": "image-upload/test/UploadModes.test.ts",
-					"_imports_": [],
-					"registryDependencies": [],
-					"dependencies": [],
-					"devDependencies": []
-				},
-				{
-					"type": "module",
-					"role": "file",
-					"path": "image-upload/domain/ImageVariant.ts",
-					"relativePath": "image-upload/domain/ImageVariant.ts",
-					"_imports_": [],
-					"registryDependencies": [],
-					"dependencies": [],
-					"devDependencies": []
-				},
-				{
-					"type": "module",
-					"role": "file",
-					"path": "image-upload/domain/ObjectKey.ts",
-					"relativePath": "image-upload/domain/ObjectKey.ts",
-					"_imports_": [],
-					"registryDependencies": [],
-					"dependencies": [],
-					"devDependencies": []
-				},
-				{
-					"type": "module",
-					"role": "file",
-					"path": "image-upload/domain/errors.ts",
-					"relativePath": "image-upload/domain/errors.ts",
 					"_imports_": [],
 					"registryDependencies": [],
 					"dependencies": [],
@@ -255,26 +255,6 @@
 				{
 					"type": "module",
 					"role": "file",
-					"path": "file-upload/infrastructure/FileUploadConfig.ts",
-					"relativePath": "file-upload/infrastructure/FileUploadConfig.ts",
-					"_imports_": [],
-					"registryDependencies": [],
-					"dependencies": [],
-					"devDependencies": []
-				},
-				{
-					"type": "module",
-					"role": "file",
-					"path": "file-upload/infrastructure/R2FileStorage.ts",
-					"relativePath": "file-upload/infrastructure/R2FileStorage.ts",
-					"_imports_": [],
-					"registryDependencies": [],
-					"dependencies": [],
-					"devDependencies": []
-				},
-				{
-					"type": "module",
-					"role": "file",
 					"path": "file-upload/domain/FileRules.ts",
 					"relativePath": "file-upload/domain/FileRules.ts",
 					"_imports_": [],
@@ -347,6 +327,26 @@
 					"role": "file",
 					"path": "file-upload/test/fakeStorage.ts",
 					"relativePath": "file-upload/test/fakeStorage.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/infrastructure/FileUploadConfig.ts",
+					"relativePath": "file-upload/infrastructure/FileUploadConfig.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/infrastructure/R2FileStorage.ts",
+					"relativePath": "file-upload/infrastructure/R2FileStorage.ts",
 					"_imports_": [],
 					"registryDependencies": [],
 					"dependencies": [],

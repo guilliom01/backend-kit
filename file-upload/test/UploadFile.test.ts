@@ -180,6 +180,10 @@ describe("uploadFile", () => {
     ["a leading slash", "/a.pdf"],
     ["a double slash", "a//b.pdf"],
     ["control characters", "a\nb.pdf"],
+    ["a parent segment", "../x.pdf"],
+    ["a nested parent segment", "a/../b.pdf"],
+    ["a trailing parent segment", "a/.."],
+    ["a current-dir segment", "a/./b.pdf"],
     ["a key over the byte limit", "a".repeat(MAX_KEY_BYTES + 1)]
   ] as const;
   for (const [label, key] of badKeys) {

@@ -406,6 +406,9 @@ describe("keys", () => {
     ["a leading slash", ({ spec }) => `/images/${spec.name}.webp`],
     ["a double slash", ({ spec }) => `images//${spec.name}.webp`],
     ["control characters", ({ spec }) => `images/${spec.name}\n.webp`],
+    ["a parent segment", ({ spec }) => `../${spec.name}.webp`],
+    ["a nested parent segment", ({ spec }) => `images/../${spec.name}.webp`],
+    ["a current-dir segment", ({ spec }) => `images/./${spec.name}.webp`],
     ["a key that is too long", ({ spec }) => `${"a".repeat(MAX_KEY_BYTES)}/${spec.name}`],
     ["the same key for every variant", () => "images/same.webp"],
     [
