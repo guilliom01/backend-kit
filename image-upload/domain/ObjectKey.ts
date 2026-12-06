@@ -30,6 +30,9 @@ const keysProblem = ({ keys }: { readonly keys: ReadonlyArray<unknown> }): strin
     if (key.length === 0) return "a key is empty";
     if (key.startsWith("/")) return `key ${shown} must not start with "/"`;
     if (key.includes("//")) return `key ${shown} must not contain "//"`;
+    if (key.split("/").some((segment) => segment === "." || segment === "..")) {
+      return `key ${shown} must not contain "." or ".." segments`;
+    }
     if (CONTROL_CHARS.test(key)) return `key ${shown} contains control characters`;
     if (new TextEncoder().encode(key).byteLength > MAX_KEY_BYTES) {
       return `key ${shown}... is longer than ${MAX_KEY_BYTES} bytes`;

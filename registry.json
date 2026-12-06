@@ -49,6 +49,16 @@
 				{
 					"type": "module",
 					"role": "file",
+					"path": "image-upload/application/PresignedUpload.ts",
+					"relativePath": "image-upload/application/PresignedUpload.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
 					"path": "image-upload/application/UploadImage.ts",
 					"relativePath": "image-upload/application/UploadImage.ts",
 					"_imports_": [],
@@ -149,8 +159,204 @@
 				{
 					"type": "module",
 					"role": "file",
+					"path": "image-upload/test/UploadModes.test.ts",
+					"relativePath": "image-upload/test/UploadModes.test.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
 					"path": "image-upload/README.md",
 					"relativePath": "image-upload/README.md",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				}
+			]
+		},
+		{
+			"name": "file-upload",
+			"type": "module",
+			"add": "when-added",
+			"registryDependencies": [],
+			"dependencies": [
+				{
+					"ecosystem": "js",
+					"name": "effect",
+					"version": "4.1.4"
+				}
+			],
+			"devDependencies": [],
+			"files": [
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/index.ts",
+					"relativePath": "file-upload/index.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/application/FileStorage.ts",
+					"relativePath": "file-upload/application/FileStorage.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/application/PresignedUpload.ts",
+					"relativePath": "file-upload/application/PresignedUpload.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/application/Retry.ts",
+					"relativePath": "file-upload/application/Retry.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/application/StoredFile.ts",
+					"relativePath": "file-upload/application/StoredFile.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/application/UploadFile.ts",
+					"relativePath": "file-upload/application/UploadFile.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/domain/FileRules.ts",
+					"relativePath": "file-upload/domain/FileRules.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/domain/FileSignature.ts",
+					"relativePath": "file-upload/domain/FileSignature.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/domain/ObjectKey.ts",
+					"relativePath": "file-upload/domain/ObjectKey.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/domain/errors.ts",
+					"relativePath": "file-upload/domain/errors.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/test/FileUploadConfig.test.ts",
+					"relativePath": "file-upload/test/FileUploadConfig.test.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/test/PresignedUpload.test.ts",
+					"relativePath": "file-upload/test/PresignedUpload.test.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/test/UploadFile.test.ts",
+					"relativePath": "file-upload/test/UploadFile.test.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/test/fakeStorage.ts",
+					"relativePath": "file-upload/test/fakeStorage.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/infrastructure/FileUploadConfig.ts",
+					"relativePath": "file-upload/infrastructure/FileUploadConfig.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/infrastructure/R2FileStorage.ts",
+					"relativePath": "file-upload/infrastructure/R2FileStorage.ts",
+					"_imports_": [],
+					"registryDependencies": [],
+					"dependencies": [],
+					"devDependencies": []
+				},
+				{
+					"type": "module",
+					"role": "file",
+					"path": "file-upload/README.md",
+					"relativePath": "file-upload/README.md",
 					"_imports_": [],
 					"registryDependencies": [],
 					"dependencies": [],
